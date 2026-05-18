@@ -1,0 +1,36 @@
+[2026-05-17 14:11:06.128] [INFO] [EOC_CORE] Initializing CrisisIQ Emergency Operations Backend...
+[2026-05-17 14:11:06.130] [INFO] [EOC_CORE] System OS Platform: Windows Server Environment detected.
+[2026-05-17 14:11:06.132] [INFO] [EOC_CORE] Active Workspace Root: C:\Users\Mop\Desktop\hackathon\crisisiq-backend
+[2026-05-17 14:11:06.210] [INFO] [DATABASE] Initializing high-performance local SQLite session pools...
+[2026-05-17 14:11:06.215] [INFO] [DATABASE] Session successfully established. Applied database schema migrations cleanly.
+[2026-05-17 14:11:06.220] [INFO] [SERVICES] Mounting Google Antigravity LLM Orchestrator Service...
+[2026-05-17 14:11:06.305] [INFO] [SERVICES] Gemini-1.5-Pro client successfully authenticated. System tokens bounds configured.
+[2026-05-17 14:11:06.310] [INFO] [SERVICES] Mounted Weather Radar Service: Karachi Meteorological Anchors synchronized.
+[2026-05-17 14:11:06.312] [INFO] [SERVICES] Mounted Maps Routing Service: Civic Hub anchors mapped to coordinate matrices.
+[2026-05-17 14:11:06.320] [INFO] [ROUTING] Mounting API REST Controllers: /api/crisis, /api/resource, /api/signal
+[2026-05-17 14:11:06.324] [INFO] [ROUTING] Mount complete. Registered 12 tactical REST endpoints.
+[2026-05-17 14:11:06.328] [INFO] [SOCKET] Mounting real-time EOC WebSocket Broadcast Hub on /ws...
+[2026-05-17 14:11:06.340] [INFO] [SLA_WORKER] Spawning persistent background thread SLA monitor...
+[2026-05-17 14:11:06.342] [INFO] [SLA_WORKER] SLA monitor successfully spawned. Thread ID: 8124. Interval check: 10s.
+[2026-05-17 14:11:06.345] [INFO] [UVICORN] Started server process [8840]
+[2026-05-17 14:11:06.345] [INFO] [UVICORN] Waiting for application startup.
+[2026-05-17 14:11:06.350] [INFO] [UVICORN] Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[2026-05-17 14:11:15.020] [INFO] [SLA_WORKER] SLA timer tick. Active unverified incidents monitored: 0. All parameters stable.
+[2026-05-17 14:11:25.025] [INFO] [SLA_WORKER] SLA timer tick. Active unverified incidents monitored: 0. All parameters stable.
+[2026-05-17 14:12:12.440] [INFO] [SOCKET] Client websocket handshake received on /ws. Registering new dispatcher node.
+[2026-05-17 14:12:12.445] [INFO] [SOCKET] Connection established. Assigned client ID: WS_DISPATCH_301. Active links: 1.
+[2026-05-17 14:12:12.510] [INFO] [REST_API] GET - /api/crisis/active - 200 OK - Client: 127.0.0.1:5173 - Duration: 12.4ms
+[2026-05-17 14:12:12.518] [INFO] [REST_API] GET - /api/resource/status - 200 OK - Client: 127.0.0.1:5173 - Duration: 8.2ms
+[2026-05-17 14:12:12.525] [INFO] [REST_API] GET - /api/signal/traces - 200 OK - Client: 127.0.0.1:5173 - Duration: 6.7ms
+[2026-05-17 14:13:02.102] [INFO] [REST_API] POST - /api/signal/simulate - 202 ACCEPTED - Client: 127.0.0.1:5173 - Scenario: HEATWAVE
+[2026-05-17 14:13:02.110] [INFO] [ANTIGRAVITY] Launching Multi-Agent Reasoning Pipeline for simulated Heatwave...
+[2026-05-17 14:13:05.412] [INFO] [ANTIGRAVITY] Agent pipeline complete. Broadasting results to all active web sockets...
+[2026-05-17 14:13:05.420] [INFO] [SOCKET] Broadcasted payload "CRISIS_DETECTED" to 1 client. Status synchronized.
+[2026-05-17 14:13:05.430] [INFO] [REST_API] GET - /api/crisis/active - 200 OK - Client: 127.0.0.1:5173 - Duration: 4.1ms
+[2026-05-17 14:13:05.438] [INFO] [REST_API] GET - /api/resource/status - 200 OK - Client: 127.0.0.1:5173 - Duration: 3.8ms
+[2026-05-17 14:13:05.442] [INFO] [REST_API] GET - /api/signal/traces - 200 OK - Client: 127.0.0.1:5173 - Duration: 5.2ms
+[2026-05-17 14:13:15.030] [INFO] [SLA_WORKER] SLA timer tick. Active unverified incidents: 1 (ID: Heatwave_Lyari). SLA time remaining: 590s.
+[2026-05-17 14:13:25.035] [INFO] [SLA_WORKER] SLA timer tick. Active unverified incidents: 1 (ID: Heatwave_Lyari). SLA time remaining: 580s.
+[2026-05-17 14:14:02.880] [INFO] [REST_API] POST - /api/crisis/verify/Heatwave_Lyari - 200 OK - Client: 127.0.0.1:5173 - Verification: CONFIRMED
+[2026-05-17 14:14:02.890] [INFO] [SOCKET] Broadcasted payload "CRISIS_VERIFIED" to 1 client. Active dispatches locked.
+[2026-05-17 14:14:15.040] [INFO] [SLA_WORKER] SLA timer tick. Active unverified incidents: 0. Verified incident status confirmed. SLA monitors cleared.

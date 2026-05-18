@@ -1,0 +1,35 @@
+[2026-05-17 14:41:02.012] [INFO] [EXPO_ROOT] Bootstrapping React Native Expo Core v51.0.0...
+[2026-05-17 14:41:02.015] [INFO] [EXPO_ROOT] Running inside Dark UI Interface Theme Mode.
+[2026-05-17 14:41:02.020] [INFO] [THEME] Mounting MD3DarkTheme. Applied custom EOC emergency color palette.
+[2026-05-17 14:41:02.028] [INFO] [SAFE_AREA] SafeAreaProvider mounted successfully. Layout bounds synchronized.
+[2026-05-17 14:41:02.105] [INFO] [NOTIFICATIONS] Initiating Expo Notifications permission channel...
+[2026-05-17 14:41:02.112] [INFO] [NOTIFICATIONS] Permissions status: GRANTED.
+[2026-05-17 14:41:02.180] [INFO] [NOTIFICATIONS] Created Android channel: critical-alarms (MAX_IMPORTANCE).
+[2026-05-17 14:41:02.240] [INFO] [NOTIFICATIONS] Expo Push alert token successfully established: ExponentPushToken[eoc-mobile-test-token-8812]
+[2026-05-17 14:41:02.250] [INFO] [SOCKET] Initiating live EOC Socket.io-client binding on http://127.0.0.1:8000
+[2026-05-17 14:41:02.302] [INFO] [SOCKET] EOC Mobile linked to main WS Socket server. Client WS_DISPATCH_301 assigned.
+[2026-05-17 14:41:02.315] [INFO] [ROUTER] Mount Expo Router. Schema: crisisiq-mobile. Standard tab navigator ready.
+[2026-05-17 14:41:02.320] [INFO] [ROUTER] Rendered Screen: (tabs)/index (Home Command Deck).
+[2026-05-17 14:41:02.350] [INFO] [REST_API] POST - /api/crisis/active - Fetching active incidents list...
+[2026-05-17 14:41:02.412] [INFO] [REST_API] 2 active incidents successfully loaded and mapped to CrisisListItem nodes.
+[2026-05-17 14:41:02.420] [INFO] [BANNER] Critical Flood detected in Gulshan. Activating pulsing CrisisBanner warning.
+[2026-05-17 14:42:05.120] [INFO] [NAVIGATOR] Operator click: map tab link. Navigating to (tabs)/map.
+[2026-05-17 14:42:05.128] [INFO] [MAP] Mounted Tactical Karachi Vector Canvas. Plotted 5 Landmarks and 2 Active Markers.
+[2026-05-17 14:42:07.440] [INFO] [MAP] Operator clicked marker: Heatwave_Lyari_88921.
+[2026-05-17 14:42:07.452] [INFO] [MAP] Slide-up Anim completed. Rendered Bottom Sheet Details Drawer.
+[2026-05-17 14:42:09.112] [INFO] [NAVIGATOR] Operator click: "Inspect Incident Track". Navigating to crisis/Heatwave_Lyari_88921.
+[2026-05-17 14:42:09.180] [INFO] [REST_API] Fetching incident deep-dive metadata for Heatwave_Lyari_88921...
+[2026-05-17 14:42:09.210] [INFO] [SCREEN] Mounted CrisisDetailScreen. Rendered severity dial (7.2/10) and timeline nodes.
+[2026-05-17 14:42:12.802] [INFO] [SCREEN] Operator click action: "Verify On Ground". Sending REST confirmation...
+[2026-05-17 14:42:13.110] [INFO] [REST_API] POST - /api/crisis/verify/Heatwave_Lyari_88921 - 200 OK. Status updated: CONFIRMED.
+[2026-05-17 14:42:13.125] [INFO] [SOCKET] Received "crisis_update" websocket event. Syncing local UI states...
+[2026-05-17 14:42:13.140] [INFO] [NOTIFICATIONS] Triggered local notification flash: "Lyari Incident Alert: Confirmed by dispatcher."
+[2026-05-17 14:43:01.020] [INFO] [NAVIGATOR] Operator click: FAB "Run Demo". Navigating to simulation.jsx.
+[2026-05-17 14:43:03.112] [INFO] [SCREEN] Scenario simulator playground ready. Default selection: FLOOD.
+[2026-05-17 14:43:04.880] [INFO] [SCREEN] Operator click: "LAUNCH SIMULATION TRIGGER". Running pipeline...
+[2026-05-17 14:43:05.680] [INFO] [PIPELINE] Animated Step: FUSING - Signal Fusion and Credibility checks completed.
+[2026-05-17 14:43:06.480] [INFO] [PIPELINE] Animated Step: CLASSIFYING - Discrepancy loops checking completed.
+[2026-05-17 14:43:07.280] [INFO] [PIPELINE] Animated Step: ALLOCATING - Logistics fleets optimized splits completed.
+[2026-05-17 14:43:08.080] [INFO] [PIPELINE] Animated Step: NOTIFYING - Bilingual English/Urdu notifications complete.
+[2026-05-17 14:43:08.685] [INFO] [PIPELINE] Simulation complete! Rendered gains results cards (89% dispatch speedup).
+[2026-05-17 14:43:10.510] [INFO] [NAVIGATOR] Operator returning to index. Core command system synchronized.

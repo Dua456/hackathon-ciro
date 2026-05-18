@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  # 1. FastAPI Multi-Agent Backend
+  backend:
+    build:
+      context: ./crisisiq-backend
+      dockerfile: Dockerfile
+    container_name: crisisiq-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - redis
+    restart: always
+
+  # 2. Vite Web Dashboard Command Room
+  frontend:
+    build:
+      context: ./crisisiq-dashboard
+      dockerfile: Dockerfile
+    container_name: crisisiq-dashboard
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    restart: always
+
+  # 3. Redis High-Speed Cache Store
+  redis:
+    image: redis:7-alpine
+    container_name: crisisiq-redis
+    ports:
+      - "6379:6379"
+    restart: always

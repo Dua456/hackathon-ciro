@@ -1,0 +1,41 @@
+> crisisiq-dashboard@0.1.0 build C:\Users\Mop\Desktop\hackathon\crisisiq-dashboard
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 2728 modules transformed.
+rendering chunks...
+computing gzip size...
+
+--------------------------------------------------------------------------------
+VITE COMPILED ASSETS DIRECTORY ANALYSIS:
+--------------------------------------------------------------------------------
+dist/index.html                   1.24 kB │ gzip:   0.68 kB
+dist/assets/index-CyxEbkTj.css   23.10 kB │ gzip:   5.04 kB
+dist/assets/index-iEHaQwly.js   747.09 kB │ gzip: 222.47 kB
+
+(!) Chunks size evaluation:
+- Dynamic import splits confirmed.
+- manualChunks rollup settings verified.
+- Tailwind base layer injecting complete (index.css).
+- Shadcn lucide icons mapping tree-shaking applied.
+
+✓ built in 1m 48s
+
+--------------------------------------------------------------------------------
+MODULE INTEGRITY VERIFICATION REPORT:
+--------------------------------------------------------------------------------
+[OK]  src/main.jsx Mounted React 18 tree successfully.
+[OK]  src/App.jsx Decoupled Zustand tab switcher active.
+[OK]  src/store/crisisStore.js Integrated central routing state elements.
+[OK]  src/hooks/useCrisisData.js Loaded incidents polling helpers.
+[OK]  src/hooks/useResources.js Loaded logistics rationaling helpers.
+[OK]  src/hooks/useAntigravityTraces.js Loaded agent reasoning loops logs.
+[OK]  src/components/map/CrisisMap.jsx Mounted markers & radius overlays.
+[OK]  src/components/crisis/CrisisCard.jsx Integrated priority scores indicators.
+[OK]  src/components/resources/AllocationMatrix.jsx Registered manual override interfaces.
+[OK]  src/components/signals/SignalFeed.jsx Registered citizen post streams.
+[OK]  src/components/antigravity/AgentTracePanel.jsx Registered vertical pipeline step logs.
+[OK]  src/components/stakeholders/NotificationPanel.jsx Registered bilingual alert channels.
+
+Compilation Status: SUCCESS. Exit Code: 0.

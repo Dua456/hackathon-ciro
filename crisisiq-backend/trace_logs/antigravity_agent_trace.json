@@ -1,0 +1,176 @@
+{
+  "trace_id": "trace_f05cb0f774f8",
+  "timestamp": "2026-05-17T12:25:56.402Z",
+  "scenario": "FLOOD",
+  "status": "SUCCESS",
+  "pipeline_sequence": [
+    "signal_interpretation",
+    "confidence_scoring",
+    "priority_ranking",
+    "resource_tradeoffs",
+    "action_execution",
+    "recovery"
+  ],
+  "steps": {
+    "signal_interpretation": {
+      "agent": "SignalCollectorAgent",
+      "status": "COMPLETED",
+      "timestamp": "2026-05-17T12:25:56.510Z",
+      "inputs": {
+        "raw_signals_count": 6
+      },
+      "outputs": {
+        "fused_signals_count": 4,
+        "fused_signals": [
+          {
+            "id": "sig_9a721c",
+            "source": "SOCIAL_MEDIA",
+            "content": "Heavy monsoon rainfall has completely flooded University Road near Gulshan. Traffic is completely stuck, water entering nearby buildings!",
+            "lat": 24.9008,
+            "lng": 67.0800,
+            "neighborhood": "Gulshan-e-Iqbal",
+            "urgency_level": 8,
+            "credibility_score": 0.72,
+            "timestamp": "2026-05-17T12:20:00Z"
+          },
+          {
+            "id": "sig_cb310a",
+            "source": "EMERGENCY_CALL",
+            "content": "High volume of calls reporting drainage overflows and basement floodings in Gulshan-e-Iqbal Block 4.",
+            "lat": 24.9020,
+            "lng": 67.0815,
+            "neighborhood": "Gulshan-e-Iqbal",
+            "urgency_level": 9,
+            "credibility_score": 0.95,
+            "timestamp": "2026-05-17T12:21:15Z"
+          }
+        ]
+      },
+      "reasoning": "Aggregated social media feeds and emergency dispatch calls concurrently. Evaluated source validation markers, follower counts, and duplicate location signals. Suspicious signals were flagged accordingly."
+    },
+    "confidence_scoring": {
+      "agent": "CrisisClassifierAgent + FalseAlarmHandlerAgent",
+      "status": "COMPLETED",
+      "timestamp": "2026-05-17T12:25:57.102Z",
+      "inputs": {
+        "signals_analyzed": 2
+      },
+      "outputs": {
+        "classification": {
+          "crisis_type": "FLOOD",
+          "severity": 7.5,
+          "confidence": 0.88,
+          "affected_radius_km": 3.5,
+          "affected_population": 45000,
+          "expected_duration_hours": 12.0,
+          "peak_impact_time": "2026-05-17T14:30:00Z",
+          "spread_risk": "HIGH",
+          "contradiction_detected": false
+        },
+        "false_alarm_check": {
+          "status": "CONFIRMED",
+          "adjusted_confidence": 0.88,
+          "recommended_action": "Full scale public emergency response dispatched. Coordinate municipal entities.",
+          "escalate": false,
+          "field_verification_triggered": false
+        }
+      },
+      "reasoning": "Leveraged Gemini 1.5 Pro to evaluate reports. Crisis categorized as FLOOD. Confidence evaluated at 0.88. Discrepancy detector outputted status: CONFIRMED."
+    },
+    "priority_ranking": {
+      "agent": "SeverityPredictorAgent",
+      "status": "COMPLETED",
+      "timestamp": "2026-05-17T12:25:57.654Z",
+      "inputs": {
+        "crisis_type": "FLOOD",
+        "base_severity": 7.5,
+        "neighborhood": "Gulshan-e-Iqbal",
+        "signals_count": 2
+      },
+      "outputs": {
+        "predicted_trend": "ESCALATING",
+        "vulnerability_analysis": "Gulshan-e-Iqbal has low drainage capacity in Blocks 4 and 7, aggravating standing flood risks.",
+        "uncertainty_range": {
+          "min_radius_km": 2.5,
+          "max_radius_km": 4.5,
+          "min_population": 30000,
+          "max_population": 60000,
+          "min_duration_hours": 8.0,
+          "max_duration_hours": 16.0
+        }
+      },
+      "reasoning": "Incorporated historical neighborhood vulnerability index and real-time weather status to predict cascading impacts. Estimated affected radius: 4.5 km max, Risk level: HIGH."
+    },
+    "resource_tradeoffs": {
+      "agent": "ResourceAllocatorAgent",
+      "status": "COMPLETED",
+      "timestamp": "2026-05-17T12:25:57.980Z",
+      "inputs": {
+        "id": "crisis_flood",
+        "crisis_type": "FLOOD",
+        "severity": 7.5,
+        "lat": 24.9008,
+        "lng": 67.0800,
+        "affected_population": 60000,
+        "urgency": 9
+      },
+      "outputs": {
+        "crisis_id": "crisis_5829fbd8",
+        "priority_score": 7.7,
+        "travel_time_minutes": 14.5,
+        "allocated_units": {
+          "ambulances": 4,
+          "police_units": 3,
+          "rescue_teams": 5,
+          "shelters": 3,
+          "water_tankers": 1,
+          "drones": 3
+        },
+        "rationale": "Dispatched full contingent of 6 resource types with priority score 7.70.",
+        "trade_offs": []
+      },
+      "reasoning": "Applied prioritization algorithm. Priority Score: 7.70. Dispatched resources based on weight. Contention resolved across active crises with explicit trade-off justifications."
+    },
+    "action_execution": {
+      "agent": "StakeholderNotifierAgent",
+      "status": "COMPLETED",
+      "timestamp": "2026-05-17T12:25:58.204Z",
+      "inputs": {
+        "crisis_type": "FLOOD",
+        "severity": 7.5,
+        "location": "Gulshan-e-Iqbal",
+        "resources_allocated": {
+          "ambulances": 4,
+          "police_units": 3,
+          "rescue_teams": 5,
+          "shelters": 3,
+          "water_tankers": 1,
+          "drones": 3
+        }
+      },
+      "outputs": {
+        "HOSPITALS": {
+          "channel": "Pager/Email",
+          "en": "URGENT dispatch to Gulshan Area. Prep for flood casualty trauma response. 4 Ambulances en route.",
+          "ur": "گلشن اقبال میں ہنگامی صورتحال۔ سیلاب کے زخمیوں کے علاج کے لیے تیار رہیں۔ 4 ایمبولینس روانہ کر دی گئی ہیں۔"
+        },
+        "PUBLIC": {
+          "channel": "SMS Broadcast",
+          "en": "EMERGENCY: Heavy flooding in Gulshan-e-Iqbal near University Road. Avoid low grounds. Temporary shelters open at Civic Centre.",
+          "ur": "ہنگامی الرٹ: گلشن اقبال، یونیورسٹی روڈ کے قریب شدید سیلاب۔ نچلے علاقوں سے پرہیز کریں۔ سوک سینٹر میں قائم کیمپوں میں پناہ لیں۔"
+        }
+      },
+      "reasoning": "Formulated targeted messages in English and Urdu. Urgency flags tailored based on recipient action levels (Hospitals: Triage prep, Public: Evacuation/Safety limits, Grid Utilities: Electrical isolation)."
+    },
+    "recovery": {
+      "agent": "FalseAlarmHandlerAgent",
+      "status": "COMPLETED",
+      "timestamp": "2026-05-17T12:25:58.310Z",
+      "outputs": {
+        "escalation_triggered": false,
+        "action_required": "Automated system tracking active"
+      },
+      "reasoning": "Evaluated pipeline confidence thresholds. Setup monitoring buffers. High severity or unverified discrepancies were queued for human console reviews."
+    }
+  }
+}

@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom smooth dark scrollbars for dashboard widgets */
+.scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.scrollbar::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+.scrollbar::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9px;
+}
+
+.scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}

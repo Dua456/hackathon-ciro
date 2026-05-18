@@ -1,0 +1,64 @@
+================ STARTING CRISISIQ BACKEND VALIDATION ================
+
+Test 1: Querying Root Status...
+2026-05-17 12:33:04 [WARNING] CrisisIQ: GEMINI_API_KEY not found or SIMULATE_DOWNTIME is True. Operating in Mock mode.
+2026-05-17 12:33:04 [WARNING] CrisisIQ: OPENWEATHER_API_KEY not found or SIMULATE_DOWNTIME is True. Operating in Mock mode.
+2026-05-17 12:33:04 [WARNING] CrisisIQ: GOOGLE_MAPS_API_KEY not found or SIMULATE_DOWNTIME is True. Operating in Mock mode.
+2026-05-17 12:33:04 [WARNING] CrisisIQ: Firebase variables missing or SIMULATE_DOWNTIME is True. Running in local In-Memory DB mode.
+2026-05-17 12:33:04 [WARNING] CrisisIQ: Antigravity credentials missing or inactive. Initialized Simulated Antigravity AgentExecutor.
+2026-05-17 12:33:04 [INFO] CrisisIQ: Signal Collector Agent initialized.
+2026-05-17 12:33:04 [INFO] CrisisIQ: Crisis Classifier Agent initialized.
+2026-05-17 12:33:04 [INFO] CrisisIQ: Severity Predictor Agent initialized.
+2026-05-17 12:33:04 [INFO] CrisisIQ: Resource Allocator Agent initialized.
+2026-05-17 12:33:04 [INFO] CrisisIQ: Stakeholder Notifier Agent initialized.
+2026-05-17 12:33:04 [INFO] CrisisIQ: False Alarm Handler Agent initialized.
+2026-05-17 12:33:04 [INFO] httpx: HTTP Request: GET http://test/ "HTTP/1.1 200 OK"
+Success! Root status: ONLINE
+
+Test 2: Querying Initial Resource Pools...
+2026-05-17 12:33:04 [INFO] httpx: HTTP Request: GET http://test/api/resources/status "HTTP/1.1 200 OK"
+Success! Ambulances: {'total': 10, 'available': 10, 'deployed': 0, 'returning': 0}
+Success! Rescue Teams: {'total': 5, 'available': 5, 'deployed': 0, 'returning': 0}
+
+Test 3: Simulating 'FLOOD' Scenario (Gulshan-e-Iqbal)...
+2026-05-17 12:33:04 [INFO] CrisisIQ: Triggering crisis detection pipeline for zone: Gulshan-e-Iqbal
+2026-05-17 12:33:04 [INFO] CrisisIQ: [trace_f05cb0f774f8] Starting Google Antigravity Agent Orchestration Pipeline: trace_f05cb0f774f8
+2026-05-17 12:33:04 [INFO] CrisisIQ: [trace_f05cb0f774f8] Executing Step 1: Signal Fusion & Source Credibility Scoring...
+2026-05-17 12:33:05 [INFO] CrisisIQ: [trace_f05cb0f774f8] Executing Step 2: Crisis Classification...
+2026-05-17 12:33:05 [INFO] CrisisIQ: [trace_f05cb0f774f8] Executing Step 3: Impact Severity & Trend Forecasting...
+2026-05-17 12:33:05 [INFO] CrisisIQ: [trace_f05cb0f774f8] Executing Step 4: Priority Ranking & Resource Allocations...
+2026-05-17 12:33:05 [INFO] CrisisIQ: [trace_f05cb0f774f8] Executing Step 5: Multi-Stakeholder Action Notification Drafting...
+2026-05-17 12:33:05 [INFO] CrisisIQ: [trace_f05cb0f774f8] Executing Step 6: Recovery Metrics & Escalation Planning...
+2026-05-17 12:33:05 [INFO] CrisisIQ: Antigravity Pipeline execution successfully logged. Trace ID: trace_f05cb0f774f8
+2026-05-17 12:33:05 [INFO] httpx: HTTP Request: POST http://test/api/simulate/scenario "HTTP/1.1 200 OK"
+Success! Simulation pipeline completed.
+Detected Crisis ID: crisis_5829fbd8
+Assigned Severity: 7.5
+Priority Score: 7.7
+Dispatched Resources: {'ambulances': 4, 'police_units': 3, 'rescue_teams': 5, 'shelters': 3, 'water_tankers': 1, 'drones': 3}
+
+Test 4: Checking Active Crises...
+2026-05-17 12:33:05 [INFO] httpx: HTTP Request: GET http://test/api/crisis/active "HTTP/1.1 200 OK"
+Success! Found 1 active crisis incident(s).
+First active ID: crisis_5829fbd8, Status: CONFIRMED
+
+Test 5: Triggering Operator Manual Resource Allocation...
+2026-05-17 12:33:05 [INFO] httpx: HTTP Request: POST http://test/api/resources/allocate "HTTP/1.1 200 OK"
+Success! Updated Resource Allocation: {'ambulances': 6, 'police_units': 3, 'rescue_teams': 5, 'shelters': 3, 'water_tankers': 1, 'drones': 4}
+
+Test 6: Querying Antigravity Reasoning Traces...
+2026-05-17 12:33:05 [INFO] httpx: HTTP Request: GET http://test/api/antigravity/traces "HTTP/1.1 200 OK"
+Success! Found 1 execution trace log(s).
+First Trace Steps: ['signal_interpretation', 'confidence_scoring', 'priority_ranking', 'resource_tradeoffs', 'action_execution', 'recovery']
+
+Test 7: Confirming Crisis Verification...
+2026-05-17 12:33:05 [INFO] httpx: HTTP Request: POST http://test/api/crisis/crisis_5829fbd8/verify "HTTP/1.1 200 OK"
+Success! Crisis verified. Updated status: CONFIRMED
+
+Test 8: Triggering Operator Crisis Retraction...
+2026-05-17 12:33:05 [WARNING] CrisisIQ: Initiating retraction protocol for false alarm crisis: crisis_5829fbd8
+2026-05-17 12:33:05 [INFO] httpx: HTTP Request: POST http://test/api/crisis/crisis_5829fbd8/retract "HTTP/1.1 200 OK"
+Success! Incident retracted: RETRACTED
+Retraction Corrections English: CORRECTION ALERT: The previous emergency report has been identified as a false alarm. No threat exists. Apologies for any inconvenience.
+
+================ ALL CRISISIQ BACKEND INTEGRATION TESTS PASSED ================

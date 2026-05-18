@@ -1,0 +1,158 @@
+================================================================================
+GOOGLE ANTIGRAVITY MULTI-AGENT EXECUTION TRACE
+Trace ID: tr-heatwave-lyari-88921
+Timestamp: 2026-05-17 14:13:02.112
+================================================================================
+
+--------------------------------------------------------------------------------
+STEP 1: SIGNAL FUSION & DECODER
+Agent: SignalCollectorAgent
+Status: COMPLETED
+--------------------------------------------------------------------------------
+[Inputs]: 
+{
+  "source_channels": ["SOCIAL_MEDIA", "WEATHER_RADAR"],
+  "neighborhood": "Lyari Area",
+  "citizen_text": "Severe high temperature near lyari. water pumps are dry. old people collapsing.",
+  "sensor_telemetry": { "temp_c": 41.5, "humidity": 78 }
+}
+[LLM Reasoning]:
+- Citizens report severe temperature anomalies in dense Lyari neighborhood blocks.
+- Cross-referencing weather sensors: temperature is confirmed at 41.5C with high humidity (heat index exceeding 48C).
+- Credibility Evaluation: Raw citizen report aligns perfectly with local physical sensors. 
+- Output Credibility Score: 0.94 (Highly Credible).
+[Outputs]:
+{
+  "fused_incident_type": "HEATWAVE",
+  "credibility_score": 0.94,
+  "estimated_lat": 24.8600,
+  "estimated_lng": 66.9900
+}
+
+--------------------------------------------------------------------------------
+STEP 2: DISCREPANCY CLASSIFIER
+Agent: CrisisClassifierAgent
+Status: COMPLETED
+--------------------------------------------------------------------------------
+[Inputs]:
+{
+  "incident_type": "HEATWAVE",
+  "credibility_score": 0.94,
+  "verification_radar": { "precipitation_mm": 0, "sunlight_lux": 92000 }
+}
+[LLM Reasoning]:
+- Incident is heatwave. Sunlight telemetry shows intense lux index (92k lux), zero rain.
+- Executing Contradiction Check-back Loop: No discrepancies found. Reports match meteorological parameters.
+- Category resolved to standard: HEATWAVE.
+[Outputs]:
+{
+  "category_match": "HEATWAVE",
+  "discrepancy_alert": false,
+  "rationale": "High temperature reports are fully validated by severe heat indices and solar lux inputs."
+}
+
+--------------------------------------------------------------------------------
+STEP 3: VULNERABILITY FORECASTER
+Agent: SeverityPredictorAgent
+Status: COMPLETED
+--------------------------------------------------------------------------------
+[Inputs]:
+{
+  "neighborhood": "Lyari Area",
+  "crisis_type": "HEATWAVE",
+  "base_credibility": 0.94
+}
+[LLM Reasoning]:
+- Lyari neighborhood has high residential density (narrow alleys, concrete rooftops, lack of open parks).
+- Low air circulation increases localized heat traps.
+- Priority Forecast: High vulnerability due to high infant/senior demographics and electricity outages.
+- Severity Rating calculated: 8.5/10.
+- Duration Forecast: 18 hours duration.
+[Outputs]:
+{
+  "severity_score": 8.5,
+  "vulnerability_multiplier": 1.25,
+  "expected_duration_hours": 18,
+  "affected_population": 42000
+}
+
+--------------------------------------------------------------------------------
+STEP 4: PROPORTIONAL RESOURCE ALLOCATOR
+Agent: ResourceAllocatorAgent
+Status: COMPLETED
+--------------------------------------------------------------------------------
+[Inputs]:
+{
+  "crisis_id": "Heatwave_Lyari",
+  "severity_score": 8.5,
+  "resource_inventory": {
+    "ambulances": 10, "water_tankers": 6, "generators": 8, "rescue_teams": 5
+  }
+}
+[LLM Reasoning]:
+- Severe Heatwave requires active hydration and critical power backup support.
+- Primary assets assigned: Water Tankers (for hydration hubs) and Power Generators (for medical centers).
+- Proportional Split: Since there is no active concurrent flooding, we can assign 50% of our available water tankers (3 units) and 25% of generators (2 units) to Lyari EOC centers immediately, preserving safety thresholds for other zones.
+[Outputs]:
+{
+  "allocated_units": {
+    "water_tankers": 3,
+    "generators": 2,
+    "ambulances": 1
+  },
+  "preservation_reserves": {
+    "water_tankers": 3,
+    "generators": 6
+  }
+}
+
+--------------------------------------------------------------------------------
+STEP 5: BILINGUAL NOTIFIER
+Agent: StakeholderNotifierAgent
+Status: COMPLETED
+--------------------------------------------------------------------------------
+[Inputs]:
+{
+  "crisis_type": "HEATWAVE",
+  "location": "Lyari Area",
+  "severity": 8.5
+}
+[LLM Reasoning]:
+- Target Channels: Public Broadcast, hospitals, and utilities.
+- Language requirements: Bilingual English and Urdu translations.
+- Prompting translation logic: Transcribe localized Karachi landmarks to standard Urdu text format.
+[Outputs]:
+{
+  "broadcasts": {
+    "PUBLIC": {
+      "en": "🚨 EMERGENCY HEATWAVE WARNING: Lyari is experiencing extreme temperatures. Stay indoors. Hydration centers are active at Lyari Football Ground.",
+      "ur": "🚨 شدید گرمی کی لہر کی وارننگ: لیاری میں درجہ حرارت انتہائی بلند ہے۔ براہ کرم گھروں میں رہیں۔ ہائیڈریشن سینٹر فٹ بال گراؤنڈ میں قائم کر دیا گیا ہے۔"
+    },
+    "HOSPITALS": {
+      "en": "🚨 MEDICAL ALERT: Heat exhaustion protocols active for all clinics near Saddar/Lyari. Power backup generators dispatched.",
+      "ur": "🚨 طبی الرٹ: لیاری کے تمام اسپتالوں میں ہائیڈریشن وارڈز قائم کر دیے گئے ہیں۔ بیک اپ جنریٹر فراہم کر دیے گئے ہیں۔"
+    }
+  }
+}
+
+--------------------------------------------------------------------------------
+STEP 6: SLA ESCALATION MONITOR
+Agent: FalseAlarmHandlerAgent
+Status: COMPLETED
+--------------------------------------------------------------------------------
+[Inputs]:
+{
+  "incident_id": "Heatwave_Lyari",
+  "status": "UNVERIFIED",
+  "SLA_duration_seconds": 600
+}
+[LLM Reasoning]:
+- Monitoring incident status. If verified flag is not switched within 10 minutes, triggering alerts retraction.
+- SLA monitor loaded. Thread ID registered.
+[Outputs]:
+{
+  "SLA_active": true,
+  "time_limit_sec": 600,
+  "fallback_action": "RELEASE_RESOURCES"
+}
+================================================================================

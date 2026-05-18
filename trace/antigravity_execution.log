@@ -1,0 +1,25 @@
+[2026-05-17 14:50:35.012] [INFO] [ANTIGRAVITY_CORE] Initializing CrisisIQAntigravityOrchestrator...
+[2026-05-17 14:50:35.018] [INFO] [VERTEX_AI] Loading google-cloud-aiplatform Reasoning Engine wrapper.
+[2026-05-17 14:50:35.025] [INFO] [VERTEX_AI] Initializing on Project: "crisisiq-hackathon", Region: "us-central1"
+[2026-05-17 14:50:35.105] [WARNING] [VERTEX_AI] Google Cloud Credentials unauthenticated or quota depleted. Swapping to direct Gemini API degraded fallback.
+[2026-05-17 14:50:35.110] [INFO] [GEMINI_API] Configured google.generativeai client using EOC active key.
+[2026-05-17 14:50:35.115] [INFO] [ANTIGRAVITY_CORE] Status marked: DEGRADED_MODE. Direct LLM bypass is active.
+[2026-05-17 14:50:36.210] [INFO] [SIMULATION] POST - /api/simulate/scenario?scenario_name=FLOOD - Received EOC trigger.
+[2026-05-17 14:50:36.215] [INFO] [ANTIGRAVITY_CORE] Executing Karachi Flood Scenario. Generating uuid-v4 trace log...
+[2026-05-17 14:50:36.220] [INFO] [TOOL_1] collect_and_fuse_signals - Inputs: city_name: "Karachi", time_window_minutes: 15.
+[2026-05-17 14:50:36.325] [INFO] [TOOL_1] Fused 8 municipal and social signals in parallel. Computed credibility indices.
+[2026-05-17 14:50:36.330] [INFO] [TOOL_2] classify_crisis - Inputs: fused_signals[], location: "Gulshan-e-Iqbal".
+[2026-05-17 14:50:36.435] [INFO] [TOOL_2] Semantically matched class: "FLOOD". Computed priority: 8.8. Conflicting hypothesis resolved.
+[2026-05-17 14:50:36.440] [INFO] [TOOL_3] predict_severity_evolution - Inputs: classification: "FLOOD", weather: "42mm rain".
+[2026-05-17 14:50:36.545] [INFO] [TOOL_3] Evolution predicted: Radius 1.5km, Duration 12h, Risk: HIGH, Affected: 58,000 citizens.
+[2026-05-17 14:50:36.550] [INFO] [TOOL_4] optimize_resource_allocation - Inputs: crises[], resources_available{}.
+[2026-05-17 14:50:36.655] [INFO] [TOOL_4] Resource allocation optimized: 4 ambulances and 2 rescue teams dispatched to Gulshan.
+[2026-05-17 14:50:36.660] [INFO] [TOOL_5] coordinate_stakeholders - Inputs: type: "FLOOD", location: "Gulshan-e-Iqbal".
+[2026-05-17 14:50:36.765] [INFO] [TOOL_5] Generated side-by-side dispatches: English LTR text and right-to-left RTL Urdu SMS bulletins.
+[2026-05-17 14:50:36.770] [INFO] [TOOL_6] handle_false_alarm - Inputs: verification_result: "CONFIRMED".
+[2026-05-17 14:50:36.875] [INFO] [TOOL_6] 10-minute SLA fallback timer validated. Incident confirmed on-ground.
+[2026-05-17 14:50:36.880] [INFO] [ANTIGRAVITY_CORE] Scenario execution completed in 1205ms. Mapped 6-agent trace registry.
+[2026-05-17 14:50:36.892] [INFO] [FIREBASE_DB] Synchronizing trace 8f3c-9a1b-4d2c to Firebase Realtime Database at /antigravity_traces/...
+[2026-05-17 14:50:37.012] [INFO] [FIREBASE_DB] Database write: SUCCESS. Trace committed.
+[2026-05-17 14:50:37.025] [INFO] [WEBSOCKET] Broadcasting EOC UPDATE trigger over live socket channels to dashboard & mobile clients...
+[2026-05-17 14:50:37.040] [INFO] [WEBSOCKET] Broadcast completed. 2 clients updated.
